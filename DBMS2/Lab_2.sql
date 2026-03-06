@@ -101,3 +101,55 @@ END
 --------------EXECUTE
 EXECUTE PR_TOP_N_STUDENT 5
 -------------------------
+
+
+-- Part B
+
+-- 7) Faculty designation wise count
+CREATE PROCEDURE SP_FACULTY_DESIGNATION_COUNT
+AS
+BEGIN
+SELECT FacultyDesignation, COUNT(*) AS TotalFaculty
+FROM FACULTY
+GROUP BY FacultyDesignation
+END;
+
+
+-- 8) Students by department
+CREATE PROCEDURE SP_STUDENT_BY_DEPARTMENT
+@Dept VARCHAR(50)
+AS
+BEGIN
+SELECT *
+FROM STUDENT
+WHERE StuDepartment=@Dept
+END;
+
+
+--Part C
+
+-- 9) Department wise max, min, avg credits
+CREATE PROCEDURE SP_COURSE_CREDIT_STATS
+AS
+BEGIN
+SELECT CourseDepartment,
+MAX(CourseCredits) AS MaxCredit,
+MIN(CourseCredits) AS MinCredit,
+AVG(CourseCredits) AS AvgCredit
+FROM COURSE
+GROUP BY CourseDepartment
+END;
+
+
+-- 10) Courses enrolled by student with grade
+CREATE PROCEDURE SP_STUDENT_COURSES
+@StuID INT
+AS
+BEGIN
+SELECT C.CourseName,E.Grade
+FROM ENROLLMENT E
+JOIN COURSE C ON C.CourseID=E.CourseID
+WHERE E.StudentID=@StuID
+END;
+
+
